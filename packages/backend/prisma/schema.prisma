@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("SALES")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  properties Property[]
+  customers  Customer[]
+  deals      Deal[]
+  refreshTokens RefreshToken[]
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Property {
+  id             String   @id @default(uuid())
+  name           String
+  address        String
+  rent           Int
+  deposit        Int
+  keyMoney       Int
+  layout         String
+  area           Float
+  floor          Int
+  builtYear      Int
+  nearestStation String
+  walkMinutes    Int
+  features       String   @default("[]")
+  status         String   @default("AVAILABLE")
+  images         String   @default("[]")
+  recommendation String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  createdBy      User     @relation(fields: [userId], references: [id])
+  userId         String
+
+  deals Deal[]
+}
+
+model Customer {
+  id            String    @id @default(uuid())
+  name          String
+  email         String?
+  phone         String
+  occupation    String?
+  income        Int?
+  desiredArea   String?
+  desiredRent   Int?
+  desiredLayout String?
+  moveInDate    DateTime?
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  createdBy     User      @relation(fields: [userId], references: [id])
+  userId        String
+
+  deals Deal[]
+}
+
+model Deal {
+  id          String    @id @default(uuid())
+  property    Property  @relation(fields: [propertyId], references: [id])
+  propertyId  String
+  customer    Customer  @relation(fields: [customerId], references: [id])
+  customerId  String
+  status      String    @default("INQUIRY")
+  viewingDate DateTime?
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  createdBy   User      @relation(fields: [userId], references: [id])
+  userId      String
+}

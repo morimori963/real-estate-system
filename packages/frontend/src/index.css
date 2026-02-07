@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-stone-100;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* プロフェッショナルなカードスタイル */
+.card-property {
+  @apply bg-white rounded-xl shadow-sm border border-stone-200;
+  transition: all 0.2s ease;
+}
+
+.card-property:hover {
+  @apply shadow-md;
+  transform: translateY(-2px);
+}
+
+/* おすすめポイントタグ */
+.recommendation-tag {
+  @apply bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-amber-500;
+  @apply px-4 py-3 rounded-r-lg;
+}
+
+/* スタンプ風バッジ */
+.stamp-badge {
+  font-weight: 700;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+  letter-spacing: 0.02em;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.stamp-viewing {
+  color: #dc2626;
+  background: rgba(254, 226, 226, 0.95);
+  border-color: #dc2626;
+}
+
+.stamp-hot {
+  color: #ea580c;
+  background: rgba(255, 237, 213, 0.95);
+  border-color: #ea580c;
+}
+
+.stamp-new {
+  color: #059669;
+  background: rgba(209, 250, 229, 0.95);
+  border-color: #059669;
+}
+
+.stamp-contract {
+  color: #7c3aed;
+  background: rgba(237, 233, 254, 0.95);
+  border-color: #7c3aed;
+}
+
+/* ステータスカラム */
+.kanban-column {
+  @apply rounded-xl p-4;
+  min-height: 200px;
+}
+
+/* 価格表示 */
+.price-display {
+  @apply text-2xl font-bold text-rose-600;
+}
+
+.price-unit {
+  @apply text-sm font-normal text-stone-500;
+}

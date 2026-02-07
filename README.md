@@ -2,113 +2,138 @@
 
 # 住まいの窓口 | Real Estate Management System
 
-**不動産物件管理システム**
+**不動産業務を効率化する、モダンな物件管理システム**
 
-A modern property management system with a warm, Japanese-inspired UI design
+*A modern property management system with warm, Japanese-inspired UI*
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+<br>
+
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React_18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+
+<br>
+
+![Dashboard](docs/screenshots/dashboard.png)
 
 </div>
 
 ---
 
-## 日本語 | Japanese
+## Overview | 概要
 
-### 概要
+「住まいの窓口」は、不動産会社向けの**オールインワン物件管理システム**です。
 
-「住まいの窓口」は、不動産会社向けの物件管理システムです。**東京下町の温かみある不動産屋**をイメージした和モダンなデザインで、物件・顧客・案件を一元管理できます。
+物件・顧客・案件の情報を一元管理し、**カンバンボード**による直感的な進捗管理と**売上レポート**による経営分析を実現します。
 
-### デザインコンセプト
+<div align="center">
 
-- **和モダンUI**: 温かみのあるストーングレーを基調とした落ち着いたデザイン
-- **おすすめポイント機能**: 物件ごとの魅力を伝える手書き風タグ
-- **スタンプ風バッジ**: 「内見予約」「成約」など、日本の不動産らしい視覚的表現
-- **カンバンボード**: 案件進捗を一目で把握できる直感的なUI
+![Kanban Board](docs/screenshots/kanban.png)
 
-### 主な機能
+*カンバンボード形式の案件管理画面*
 
-| 機能 | 説明 |
-|------|------|
-| **物件管理** | 物件情報のCRUD、画像アップロード、おすすめポイント表示 |
-| **顧客管理** | 顧客情報・希望条件の管理、マッチング機能 |
-| **案件管理** | カンバンボード形式での進捗管理（8段階ステータス） |
-| **レポート** | 月間成約数・営業実績・物件稼働率のグラフ表示 |
-| **認証** | JWT認証、ロールベースアクセス制御（管理者/営業） |
-
-### 技術スタック
-
-```
-Frontend:  React 18 + TypeScript + Vite + Tailwind CSS
-Backend:   Node.js + Express + TypeScript
-Database:  SQLite (dev) / PostgreSQL (prod)
-ORM:       Prisma
-State:     TanStack Query + Zustand
-Auth:      JWT (Access + Refresh Token)
-```
+</div>
 
 ---
 
-## English
+## Features | 機能
 
-### Overview
+<table>
+<tr>
+<td width="50%">
 
-"Sumai no Madoguchi" (住まいの窓口) is a property management system for real estate companies. Designed with a **warm, Tokyo-downtown real estate agency** aesthetic, it features a modern Japanese-inspired UI for managing properties, customers, and deals.
+### 🏠 物件管理
+- 物件情報のCRUD操作
+- 複数画像のアップロード
+- おすすめポイントの設定
+- ステータス管理（空室/予約中/入居中）
 
-### Design Concept
+</td>
+<td width="50%">
 
-- **Japanese Modern UI**: Warm stone-gray tones with a calm, professional aesthetic
-- **Recommendation Tags**: Handwritten-style tags to highlight property features
-- **Stamp-style Badges**: Visual indicators like "Viewing Reserved" and "Contracted"
-- **Kanban Board**: Intuitive deal progress tracking at a glance
+### 👥 顧客管理
+- 顧客情報・希望条件の管理
+- 条件に合う物件の自動マッチング
+- 連絡先・年収などの詳細情報
 
-### Key Features
+</td>
+</tr>
+<tr>
+<td width="50%">
 
-| Feature | Description |
-|---------|-------------|
-| **Property Management** | CRUD operations, image uploads, recommendation highlights |
-| **Customer Management** | Customer info, preferences, and auto-matching |
-| **Deal Management** | Kanban-style progress tracking (8 status stages) |
-| **Reports** | Monthly contracts, sales performance, occupancy rates |
-| **Authentication** | JWT auth with role-based access (Admin/Sales) |
+### 📋 案件管理（カンバンボード）
+- 8段階のステータス管理
+- ドラッグ&ドロップ風の直感操作
+- 内見予約・成約のスタンプ表示
+- 案件ごとのメモ機能
 
-### Tech Stack
+</td>
+<td width="50%">
 
-```
-Frontend:  React 18 + TypeScript + Vite + Tailwind CSS
-Backend:   Node.js + Express + TypeScript
-Database:  SQLite (dev) / PostgreSQL (prod)
-ORM:       Prisma
-State:     TanStack Query + Zustand
-Auth:      JWT (Access + Refresh Token)
-```
+### 📊 売上レポート
+- 月間成約数のグラフ表示
+- 営業担当別の実績分析
+- 物件稼働率の可視化
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🔐 認証・権限管理
+- JWT認証（Access + Refresh Token）
+- ロールベースアクセス制御
+- 管理者/営業の権限分離
+
+</td>
+<td width="50%">
+
+### 🎨 和モダンUI
+- 温かみのあるストーングレー基調
+- スタンプ風バッジデザイン
+- レスポンシブ対応
+
+</td>
+</tr>
+</table>
 
 ---
 
-## Screenshots | スクリーンショット
+## Tech Stack | 技術スタック
 
-<details>
-<summary>Click to expand | クリックで展開</summary>
+| Layer | Technology |
+|-------|------------|
+| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS |
+| **State Management** | TanStack Query, Zustand |
+| **Backend** | Node.js, Express, TypeScript |
+| **Database** | PostgreSQL (prod) / SQLite (dev) |
+| **ORM** | Prisma |
+| **Authentication** | JWT (Access + Refresh Token) |
+| **Validation** | Zod |
 
-### Login | ログイン
-![Login](docs/screenshots/login.png)
+---
 
-### Dashboard | ダッシュボード
-![Dashboard](docs/screenshots/dashboard.png)
+## Development Process | 開発プロセス
 
-### Properties | 物件管理
-![Properties](docs/screenshots/properties.png)
+<div align="center">
 
-### Deals (Kanban) | 案件管理
-![Deals](docs/screenshots/deals.png)
+### 🤖 AI-Powered Development
 
-### Reports | レポート
-![Reports](docs/screenshots/reports.png)
+</div>
 
-</details>
+本プロジェクトは、**AIエージェント（Claude Code）を開発パートナーとして活用**し、設計から実装までを迅速かつ高品質に実現しました。
+
+- **要件定義・設計**: 自然言語での対話を通じて、システム設計とデータベース設計を策定
+- **フルスタック実装**: フロントエンドからバックエンド、認証機能まで一貫して実装
+- **コードレビュー**: ベストプラクティスに基づいたコード品質の確保
+- **ドキュメント作成**: README、API仕様書の自動生成
+
+> AIとの協業により、従来数週間かかる開発を大幅に短縮し、高い生産性と品質を両立しました。
 
 ---
 
@@ -122,7 +147,7 @@ Auth:      JWT (Access + Refresh Token)
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/real-estate-system.git
+git clone https://github.com/morimori963/real-estate-system.git
 cd real-estate-system
 
 # Install dependencies
@@ -141,16 +166,18 @@ npm run dev
 
 ### Access | アクセス
 
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:3000
+| Service | URL |
+|---------|-----|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:3000 |
 
 ### Test Users | テストユーザー
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@example.com | password123 |
-| Sales | sales1@example.com | password123 |
-| Sales | sales2@example.com | password123 |
+| 管理者 | admin@example.com | password123 |
+| 営業 | sales1@example.com | password123 |
+| 営業 | sales2@example.com | password123 |
 
 ---
 
@@ -173,89 +200,64 @@ real-estate-system/
 │       │   ├── routes/     # API Routes
 │       │   ├── controllers/# Controllers
 │       │   ├── services/   # Business Logic
-│       │   ├── middleware/ # Middleware
-│       │   └── utils/      # Utilities
-│       ├── prisma/         # Database Schema
+│       │   └── middleware/ # Auth & Error Handling
+│       ├── prisma/         # Database Schema & Seed
 │       └── package.json
 │
-├── docs/                   # Documentation
-├── package.json            # Root (Workspaces)
+├── docs/screenshots/       # Screenshots for README
 └── README.md
 ```
 
 ---
 
-## API Endpoints | APIエンドポイント
+## API Endpoints | API仕様
 
 <details>
-<summary>Click to expand | クリックで展開</summary>
+<summary>クリックで展開</summary>
 
-### Authentication | 認証
-```
-POST   /api/auth/login      # Login
-POST   /api/auth/refresh    # Refresh token
-POST   /api/auth/logout     # Logout
-```
+### Authentication
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/login` | ログイン |
+| POST | `/api/auth/refresh` | トークン更新 |
+| POST | `/api/auth/logout` | ログアウト |
 
-### Properties | 物件
-```
-GET    /api/properties      # List all
-GET    /api/properties/:id  # Get by ID
-POST   /api/properties      # Create
-PATCH  /api/properties/:id  # Update
-DELETE /api/properties/:id  # Delete
-```
+### Properties
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/properties` | 物件一覧 |
+| GET | `/api/properties/:id` | 物件詳細 |
+| POST | `/api/properties` | 物件作成 |
+| PATCH | `/api/properties/:id` | 物件更新 |
+| DELETE | `/api/properties/:id` | 物件削除 |
 
-### Customers | 顧客
-```
-GET    /api/customers            # List all
-GET    /api/customers/:id        # Get by ID
-POST   /api/customers            # Create
-PATCH  /api/customers/:id        # Update
-DELETE /api/customers/:id        # Delete
-GET    /api/customers/:id/matches # Get matching properties
-```
+### Customers
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/customers` | 顧客一覧 |
+| GET | `/api/customers/:id` | 顧客詳細 |
+| POST | `/api/customers` | 顧客作成 |
+| PATCH | `/api/customers/:id` | 顧客更新 |
+| DELETE | `/api/customers/:id` | 顧客削除 |
+| GET | `/api/customers/:id/matches` | マッチング物件 |
 
-### Deals | 案件
-```
-GET    /api/deals           # List all
-GET    /api/deals/:id       # Get by ID
-POST   /api/deals           # Create
-PATCH  /api/deals/:id       # Update
-DELETE /api/deals/:id       # Delete
-```
+### Deals
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/deals` | 案件一覧 |
+| GET | `/api/deals/:id` | 案件詳細 |
+| POST | `/api/deals` | 案件作成 |
+| PATCH | `/api/deals/:id` | 案件更新 |
+| DELETE | `/api/deals/:id` | 案件削除 |
 
-### Reports | レポート
-```
-GET    /api/reports/monthly             # Monthly report
-GET    /api/reports/sales-performance   # Sales performance
-GET    /api/reports/property-occupancy  # Occupancy rate
-```
-
-### Upload | アップロード
-```
-POST   /api/upload          # Upload image
-```
+### Reports
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/reports/monthly` | 月間レポート |
+| GET | `/api/reports/sales-performance` | 営業実績 |
+| GET | `/api/reports/property-occupancy` | 物件稼働率 |
 
 </details>
-
----
-
-## Environment Variables | 環境変数
-
-Create `.env` file in `packages/backend/`:
-
-```env
-# Database
-DATABASE_URL="file:./dev.db"
-
-# JWT Secrets (Change in production!)
-JWT_SECRET="your-secret-key"
-JWT_REFRESH_SECRET="your-refresh-secret"
-
-# Server
-PORT=3000
-```
 
 ---
 
@@ -267,8 +269,8 @@ MIT License
 
 <div align="center">
 
-**Made with ❤️ for Real Estate Professionals**
+**Built with 💻 and 🤖**
 
-*不動産のプロフェッショナルのために*
+*Human-AI Collaboration Project*
 
 </div>
